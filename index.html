@@ -3,27 +3,179 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aprender NL</title>
+    <title>Aprender NL — Misiones de Curiosidad</title>
     <link rel="stylesheet" href="style.css">
     <link rel="shortcut icon" href="logomolino.png" type="image/x-icon">
-    <meta name="description" content="">
+    <meta name="description" content="Aprende neerlandés B1 y repasa A2 mediante misiones basadas en Game Thinking y curiosidad.">
     <meta name="robots" content="index">
     <meta name="author" content="Jhannuzs Valencia">
     <meta name="copyright" content="Jhannuzs Valencia">
-    <meta name="keywords" content="aprender neerlandés">
+    <meta name="keywords" content="aprender neerlandés, game thinking, neerlandés B1, neerlandés A2">
 </head>
 <body>
-    <header>
-        <img src="logomolino.png" alt="Logo" class="logo">
-        <h1>Practica tu neerlandés B1</h1>
+    <header class="header-principal">
+        <div class="header-top">
+            <img src="detective.png" alt="Logo" class="logo">
+<!--             <span class="badge-modo">GAME THINKING · CURIOSIDAD ACTIVA</span> -->
+        </div>
+        <h1>Tu misión posible: practicar tu neerlandés B1</h1>
+        <p class="subtitulo-curiosidad">
+            Explora pistas y desbloquea datos culturales neerlandeses
+        </p>
+
+        <section class="panel-evidencia" aria-label="Evidencia de curiosidad y aprendizaje">
+            <div class="metrica-card">
+                <span class="metrica-titulo">🔍 Nivel de Curiosidad</span>
+                <strong id="valor-curiosidad" class="metrica-valor">0 pts</strong>
+                <div class="barra-progreso">
+                    <div id="barra-curiosidad" class="barra-relleno barra-curiosidad" style="width: 0%;"></div>
+                </div>
+                <small id="detalle-curiosidad" class="metrica-detalle">0 pistas · 0 datos culturales</small>
+            </div>
+
+            <div class="metrica-card">
+                <span class="metrica-titulo">🎯 Dominio Activado</span>
+                <strong id="valor-dominio" class="metrica-valor">0 / 15</strong>
+                <div class="barra-progreso">
+                    <div id="barra-dominio" class="barra-relleno barra-dominio" style="width: 0%;"></div>
+                </div>
+                <small id="detalle-dominio" class="metrica-detalle">0 aciertos tras investigar</small>
+            </div>
+        </section>
     </header>
 
-    <div class="ejercicios">
-        <a href="ejercicio01.html">Ejercicio 1</a>
-        <a href="ejercicio02.html">Ejercicio 2</a>
-        <a href="ejercicio03.html">Ejercicio 3</a>
+    <main class="ejercicios">
+        <a href="ejercicio01.html" class="mision-card" data-mision="1">
+            <div class="mision-cabecera">
+                <span class="mision-etiqueta">Misión 1 · B1</span>
+                <span id="estado-mision-1" class="mision-estado">Sin explorar</span>
+            </div>
+            <h2 class="mision-titulo">El misterio del verbo fugitivo</h2>
+            <p class="mision-gancho">
+                ¿Por qué en neerlandés el verbo conjugado huye hasta el final cuando aparecen <em>omdat</em>, <em>hoewel</em> o <em>terwijl</em>?
+            </p>
+            <div id="progreso-mision-1" class="mision-meta">0/5 resueltas · 0 curiosidades</div>
+        </a>
+
+        <a href="ejercicio02.html" class="mision-card" data-mision="2">
+            <div class="mision-cabecera">
+                <span class="mision-etiqueta">Misión 2 · Repaso A2</span>
+                <span id="estado-mision-2" class="mision-estado">Sin explorar</span>
+            </div>
+            <h2 class="mision-titulo">Palabras que se rompen en dos</h2>
+            <p class="mision-gancho">
+                Descubre cuándo un verbo separable se parte en dos piezas y cuándo permanece intacto junto a un verbo modal.
+            </p>
+            <div id="progreso-mision-2" class="mision-meta">0/5 resueltas · 0 curiosidades</div>
+        </a>
+
+        <a href="ejercicio03.html" class="mision-card" data-mision="3">
+            <div class="mision-cabecera">
+                <span class="mision-etiqueta">Misión 3 · Repaso A2</span>
+                <span id="estado-mision-3" class="mision-estado">Sin explorar</span>
+            </div>
+            <h2 class="mision-titulo">El código del barco «'t kofschip»</h2>
+            <p class="mision-gancho">
+                ¿Qué tiene que ver un antiguo barco mercante con elegir entre <em>-te/-de</em> o <em>-ten/-den</em> en el pasado (OVT)?
+            </p>
+            <div id="progreso-mision-3" class="mision-meta">0/5 resueltas · 0 curiosidades</div>
+        </a>
+    </main>
+
+    <div class="pie-inicio">
+        <p id="mensaje-evidencia-curiosidad" class="mensaje-evidencia">
+            💡 Tip de exploración: Usa el botón de pista antes de responder para investigar la regla y desbloquear datos culturales.
+        </p>
+        <button id="btn-reset-progreso" type="button" class="btn-secundario">Reiniciar exploración</button>
     </div>
 
-   
+    <script>
+        (function cargarEvidenciaCuriosidad() {
+            const STORAGE_KEY = "nl_game_thinking_progreso_v1";
+            const totalPreguntasGlobales = 15; // 5 por cada uno de los 3 ejercicios
+
+            function leerEstado() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    return raw ? JSON.parse(raw) : { misiones: {} };
+                } catch (e) {
+                    return { misiones: {} };
+                }
+            }
+
+            function renderizar() {
+                const estado = leerEstado();
+                let totalAciertos = 0;
+                let totalPistas = 0;
+                let totalCuriosidades = 0;
+                let aciertosTrasPista = 0;
+
+                [1, 2, 3].forEach((id) => {
+                    const datosMision = estado.misiones?.[id] || {
+                        aciertos: 0,
+                        pistasUsadas: 0,
+                        curiosidadesDesbloqueadas: 0,
+                        aciertosConPista: 0,
+                        completado: false
+                    };
+
+                    totalAciertos += datosMision.aciertos || 0;
+                    totalPistas += datosMision.pistasUsadas || 0;
+                    totalCuriosidades += datosMision.curiosidadesDesbloqueadas || 0;
+                    aciertosTrasPista += datosMision.aciertosConPista || 0;
+
+                    const estadoEl = document.getElementById(`estado-mision-${id}`);
+                    const progresoEl = document.getElementById(`progreso-mision-${id}`);
+
+                    if (estadoEl) {
+                        if (datosMision.completado) {
+                            estadoEl.textContent = "✓ Completada";
+                            estadoEl.classList.add("completada");
+                        } else if ((datosMision.aciertos || 0) > 0 || (datosMision.pistasUsadas || 0) > 0) {
+                            estadoEl.textContent = "En exploración";
+                            estadoEl.classList.add("en-curso");
+                        } else {
+                            estadoEl.textContent = "Sin explorar";
+                            estadoEl.classList.remove("completada", "en-curso");
+                        }
+                    }
+
+                    if (progresoEl) {
+                        progresoEl.textContent = `${datosMision.aciertos || 0}/5 resueltas · ${datosMision.curiosidadesDesbloqueadas || 0} curiosidades`;
+                    }
+                });
+
+                // Puntos de curiosidad: 10 pts por pista investigada + 15 pts por dato cultural desbloqueado
+                const puntosCuriosidad = (totalPistas * 10) + (totalCuriosidades * 15);
+                const maxCuriosidadReferencia = 300; // Escala visual de referencia
+                const pctCuriosidad = Math.min(100, Math.round((puntosCuriosidad / maxCuriosidadReferencia) * 100));
+                const pctDominio = Math.min(100, Math.round((totalAciertos / totalPreguntasGlobales) * 100));
+
+                document.getElementById("valor-curiosidad").textContent = `${puntosCuriosidad} pts`;
+                document.getElementById("barra-curiosidad").style.width = `${pctCuriosidad}%`;
+                document.getElementById("detalle-curiosidad").textContent =
+                    `${totalPistas} ${totalPistas === 1 ? "pista" : "pistas"} · ${totalCuriosidades} ${totalCuriosidades === 1 ? "dato cultural" : "datos culturales"}`;
+
+                document.getElementById("valor-dominio").textContent = `${totalAciertos} / ${totalPreguntasGlobales}`;
+                document.getElementById("barra-dominio").style.width = `${pctDominio}%`;
+                document.getElementById("detalle-dominio").textContent =
+                    `${aciertosTrasPista} ${aciertosTrasPista === 1 ? "acierto" : "aciertos"} tras investigar`;
+
+                const mensajeEl = document.getElementById("mensaje-evidencia-curiosidad");
+                if (aciertosTrasPista > 0) {
+                    mensajeEl.textContent = `✨ Has resuelto ${aciertosTrasPista} ${aciertosTrasPista === 1 ? "reto" : "retos"} después de consultar pistas y desbloqueaste ${totalCuriosidades} datos culturales.`;
+                } else if (totalPistas > 0 || totalCuriosidades > 0) {
+                    mensajeEl.textContent = `🔍 Exploración en marcha: Ya consultaste ${totalPistas} pistas y desbloqueaste ${totalCuriosidades} curiosidades. ¡Pon a prueba lo descubierto!`;
+                }
+            }
+
+            document.getElementById("btn-reset-progreso").addEventListener("click", () => {
+                localStorage.removeItem(STORAGE_KEY);
+                renderizar();
+            });
+
+            renderizar();
+        })();
+    </script>
 </body>
 </html>

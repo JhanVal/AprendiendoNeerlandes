@@ -3,35 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ejercicio 3 - Neerlandés A2</title>
+    <title>Misión 3: Pretérito imperfecto (OVT) - Neerlandés A2</title>
     <link rel="stylesheet" href="style.css">
     <link rel="shortcut icon" href="logomolino.png" type="image/x-icon">
-    <meta name="description" content="">
+    <meta name="description" content="Misión interactiva de Game Thinking sobre el pretérito imperfecto (OVT) en neerlandés A2.">
     <meta name="robots" content="index">
     <meta name="author" content="Jhannuzs Valencia">
     <meta name="copyright" content="Jhannuzs Valencia">
-    <meta name="keywords" content="aprender neerlandés">
+    <meta name="keywords" content="aprender neerlandés, OVT, pretérito imperfecto, t kofschip, A2, game thinking">
 </head>
 <body>
     <header>
-        <img src="logomolino.png" alt="Logo" class="logo">
+        <div class="header-top">
+            <img src="detective.png" alt="Logo" class="logo">
+            <span class="badge-modo">MISIÓN 3 · EL CÓDIGO 'T KOFSCHIP</span>
+        </div>
         <h1>Ejercicio 3: Pretérito imperfecto / OVT (Repaso A2)</h1>
     </header>
 
     <main class="contenedor-ejercicio">
         <p class="instruccion">
-            Elige la forma correcta en pretérito imperfecto (OVT) para completar cada oración. Recuerda revisar la raíz del verbo y las formas irregulares frecuentes.
+            Elige la forma correcta en pretérito imperfecto (OVT) para completar cada oración.
         </p>
 
         <div id="zona-pregunta" class="tarjeta-pregunta">
-            <p id="progreso" class="progreso">Pregunta 1 de 5</p>
+            <div class="mision-cabecera">
+                <p id="progreso" class="progreso">Pregunta 1 de 5</p>
+                <span id="estado-exploracion-mision" class="mision-estado">0 pistas · 0 curiosidades</span>
+            </div>
+
             <p id="oracion" class="oracion"></p>
+
+            <button id="btn-pista" type="button" class="btn-pista">🔍 Investigar pista</button>
+            <div id="caja-pista" class="caja-pista" hidden></div>
+
             <div id="opciones" class="opciones"></div>
             <p id="feedback" class="feedback"></p>
+
+            <div id="tarjeta-curiosidad" class="tarjeta-curiosidad" hidden></div>
         </div>
 
         <div class="controles">
-            <button id="btn-siguiente" class="btn" disabled>Siguiente</button>
+            <button id="btn-siguiente" type="button" class="btn" disabled>Siguiente</button>
             <a href="index.html" class="btn-volver">Volver al inicio</a>
         </div>
     </main>

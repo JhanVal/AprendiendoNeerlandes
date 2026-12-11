@@ -3,36 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ejercicio 1 - Neerlandés B1</title>
+    <title>Misión 1: Conjunciones subordinantes - Neerlandés B1</title>
     <link rel="stylesheet" href="style.css">
     <link rel="shortcut icon" href="logomolino.png" type="image/x-icon">
-    <meta name="description" content="">
+    <meta name="description" content="Misión interactiva de Game Thinking sobre conjunciones subordinantes en neerlandés B1.">
     <meta name="robots" content="index">
     <meta name="author" content="Jhannuzs Valencia">
     <meta name="copyright" content="Jhannuzs Valencia">
-    <meta name="keywords" content="aprender neerlandés">
-
+    <meta name="keywords" content="aprender neerlandés, conjunciones subordinantes, B1, game thinking">
 </head>
 <body>
     <header>
-        <img src="logomolino.png" alt="Logo" class="logo">
+        <div class="header-top">
+            <img src="detective.png" alt="Logo" class="logo">
+            <span class="badge-modo">MISIÓN 1 · EL VERBO FUGITIVO</span>
+        </div>
         <h1>Ejercicio 1: Conjunciones subordinantes (B1)</h1>
     </header>
 
     <main class="contenedor-ejercicio">
         <p class="instruccion">
-            Elige la forma correcta para completar la oración subordinada. Recuerda que en neerlandés el verbo conjugado pasa al final después de estas conjunciones.
+            Elige la forma correcta para completar la oración subordinada.
         </p>
 
         <div id="zona-pregunta" class="tarjeta-pregunta">
-            <p id="progreso" class="progreso">Pregunta 1 de 5</p>
+            <div class="mision-cabecera">
+                <p id="progreso" class="progreso">Pregunta 1 de 5</p>
+                <span id="estado-exploracion-mision" class="mision-estado">0 pistas · 0 curiosidades</span>
+            </div>
+
             <p id="oracion" class="oracion"></p>
+
+            <button id="btn-pista" type="button" class="btn-pista">🔍 Investigar pista</button>
+            <div id="caja-pista" class="caja-pista" hidden></div>
+
             <div id="opciones" class="opciones"></div>
             <p id="feedback" class="feedback"></p>
+
+            <div id="tarjeta-curiosidad" class="tarjeta-curiosidad" hidden></div>
         </div>
 
         <div class="controles">
-            <button id="btn-siguiente" class="btn" disabled>Siguiente</button>
+            <button id="btn-siguiente" type="button" class="btn" disabled>Siguiente</button>
             <a href="index.html" class="btn-volver">Volver al inicio</a>
         </div>
     </main>
